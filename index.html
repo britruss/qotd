@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Quote Rolodex</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease;
+    }
+    .quote-text {
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: #f1f5f9;
+    }
+    .author {
+      font-size: 1rem;
+      color: #94a3b8;
+      font-style: italic;
+      margin-bottom: 30px;
+    }
+    .btn {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .btn:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="quote-text" id="quote">"Loading quote..."</div>
+    <div class="author" id="author"></div>
+    <button class="btn" onclick="getRandomQuote()">Shuffle New Quote</button>
+  </div>
+
+  <script>
+    const quotes = [
+      { quote: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+      { quote: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+      { quote: "Do what you can, with what you have, where you are.", author: "Teddy Roosevelt" },
+      { quote: "Act as if what you do makes a difference. It does.", author: "William James" },
+      { quote: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+      { quote: "Your time is limited, don't waste it living someone else's life.", author: "Steve Jobs" }
+    ];
+
+    // Simple hash function to produce a daily index
+    function getDailyQuote() {
+      const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+      let hash = 0;
+      for (let i = 0; i < today.length; i++) {
+        hash = today.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const index = Math.abs(hash) % quotes.length;
+      displayQuote(quotes[index]);
+    }
+
+    function getRandomQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      displayQuote(quotes[randomIndex]);
+    }
+
+    function displayQuote(item) {
+      document.getElementById("quote").innerText = `"${item.quote}"`;
+      document.getElementById("author").innerText = `— ${item.author}`;
+    }
+
+    // Default to daily quote on page load
+    getDailyQuote();
+  </script>
+
+</body>
+</html>
